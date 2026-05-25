@@ -1,0 +1,114 @@
+{% extends 'inicio.html' %}
+
+{% block title %}Resultados Individuales - {{ titulo }}{% endblock %}
+
+{% block contenido_dinamico %}
+    <main class="page-content">
+        <section class="hero">
+            <div>
+                <h2>Resultados Individuales</h2>
+                <p>Consulta el expediente detallado de cada estudiante, realiza búsquedas avanzadas y analiza el progreso académico individual.</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE BÚSQUEDA DE ALUMNOS -->
+        <section class="section-block">
+            <div class="section-card">
+                <h2>🔎 Buscar Alumno</h2>
+                <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+                    <input type="text" id="search-input" class="search-bar" placeholder="Ej: Juan García, ALU-2026-001..." 
+                           style="flex: 1; min-width: 200px; padding: 10px; border: 1px solid var(--accent); 
+                                  border-radius: 6px; background: rgba(30,255,5,0.05); color: var(--text); 
+                                  font-size: 1rem;">
+                    <button id="btnBuscarAlumno" style="padding: 10px 20px; background: var(--primary); 
+                                                       color: white; border: none; border-radius: 6px; 
+                                                       cursor: pointer; font-weight: bold;">Buscar</button>
+                    <button id="btnLimpiarAlumno" style="padding: 10px 20px; background: var(--accent); 
+                                                        color: var(--bg-dark); border: none; border-radius: 6px; 
+                                                        cursor: pointer; font-weight: bold;">Limpiar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- DETALLES DEL ALUMNO SELECCIONADO -->
+        <section class="section-block" id="seccionAlumnoSeleccionado" style="display: none;">
+            <div class="section-card">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+                    <div>
+                        <h2 id="nombreAlumnoDetalle">Nombre del Alumno</h2>
+                        <p style="color: var(--muted); margin-top: 5px;">
+                            <strong>ID:</strong> <span id="idAlumnoDetalle">---</span> | 
+                            <strong>Grupo:</strong> <span id="grupoAlumnoDetalle">---</span>
+                        </p>
+                    </div>
+                    <button id="btnCerrarDetallesAlumno" style="padding: 8px 12px; background: rgba(255,20,147,0.3); 
+                                                               border: 1px solid var(--primary); color: var(--text);
+                                                               border-radius: 6px; cursor: pointer;">✕</button>
+                </div>
+
+                <!-- Estadísticas del alumno -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 20px;">
+                    <div style="background: rgba(30,255,5,0.1); padding: 15px; border-radius: 8px; border: 1px solid var(--accent);">
+                        <p style="color: var(--muted); margin: 0 0 5px 0; font-size: 0.9rem;">Promedio General</p>
+                        <h3 style="margin: 0; color: var(--accent); font-size: 1.8rem;" id="promedioAlumno">0</h3>
+                    </div>
+                    <div style="background: rgba(30,255,5,0.1); padding: 15px; border-radius: 8px; border: 1px solid var(--accent);">
+                        <p style="color: var(--muted); margin: 0 0 5px 0; font-size: 0.9rem;">Materias Aprobadas</p>
+                        <h3 style="margin: 0; color: #2ecc71; font-size: 1.8rem;" id="aprobadas">0</h3>
+                    </div>
+                    <div style="background: rgba(30,255,5,0.1); padding: 15px; border-radius: 8px; border: 1px solid var(--accent);">
+                        <p style="color: var(--muted); margin: 0 0 5px 0; font-size: 0.9rem;">En Riesgo</p>
+                        <h3 style="margin: 0; color: #f39c12; font-size: 1.8rem;" id="enRiesgo">0</h3>
+                    </div>
+                    <div style="background: rgba(30,255,5,0.1); padding: 15px; border-radius: 8px; border: 1px solid var(--accent);">
+                        <p style="color: var(--muted); margin: 0 0 5px 0; font-size: 0.9rem;">Reprobadas</p>
+                        <h3 style="margin: 0; color: #e74c3c; font-size: 1.8rem;" id="reprobadas">0</h3>
+                    </div>
+                </div>
+
+                <!-- Progreso de créditos -->
+                <div style="background: rgba(30,255,5,0.05); padding: 15px; border-radius: 8px; border: 1px solid var(--accent); margin-bottom: 20px;">
+                    <p style="margin: 0 0 10px 0; color: var(--muted);"><strong>Progreso de Créditos</strong></p>
+                    <div style="background: rgba(0,0,0,0.3); border-radius: 6px; overflow: hidden; height: 12px; margin-bottom: 8px;">
+                        <div id="barraCreditos" style="width: 0%; background: linear-gradient(90deg, #2ecc71, #1eff05); height: 100%; transition: width 0.3s;"></div>
+                    </div>
+                    <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">
+                        <span id="creditosDetalle">0/60 créditos (0%)</span>
+                    </p>
+                </div>
+
+                <!-- Resumen de materias -->
+                <div style="background: rgba(30,255,5,0.05); padding: 15px; border-radius: 8px; border: 1px solid var(--accent);">
+                    <p style="margin: 0 0 10px 0; color: var(--muted);"><strong>Resumen de Materias</strong></p>
+                    <p style="margin: 0; color: var(--text); font-size: 0.95rem;" id="resumenMaterias">Cargando información...</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="section-card">
+                <h3>Listado de Estudiantes</h3>
+                <div class="table-container">
+                    <table id="students-table">
+                        <thead>
+                            <tr>
+                                <th>Matrícula</th>
+                                <th>Nombre Completo</th>
+                                <th>Grupo</th>
+                                <th>Promedio</th>
+                                <th>Estatus</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-table-body">
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: var(--muted);">Cargando información de los estudiantes...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/escuela.js') }}"></script>
+    {% endblock %}

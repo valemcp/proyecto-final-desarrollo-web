@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ titulo }}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <h3> DASHBOARD EDUCATIVO </h3>
+        </div>
+        <nav class="menu">
+            <a href="{{ url_for('inicio') }}">Inicio</a>
+            <a href="{{ url_for('resultados_grupales') }}">Resultados grupales</a>
+            <a href="{{ url_for('resultados_individuales') }}">Resultados individuales</a>
+        </nav>
+    </header>
+
+    <main class="page-content">
+        {% block contenido_dinamico %}
+            <section class="hero">
+                <h2>Bienvenido a EduDash</h2>
+                <p> Una herramienta de análisis educativo que te permitirá analizar la información de los estudiantes y obtener resultados visuales.</p>
+                <p>Selecciona una opción del menú para visualizar los datos.</p>
+            </section>
+
+            <section class="section-block">
+                <div class="cards-row">
+                    
+                    <div class="section-card">
+                        <div class="card-content">
+                            <h4>Resultados Generales</h4>
+                            <p>Visualiza el rendimiento global de los alumnos, los alumnos aprobados y reprobados, y el riesgo de reprobación por grupo.</p>
+                        </div>
+                        <div class="card-footer">
+                            <a class="boton-cyber" href="{{ url_for('resultados_grupales') }}">Resultados Generales</a>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="card-content">
+                            <h4>Resultados Individuales</h4>
+                            <p>Consulta el expediente detallado de cada estudiante, su promedio actual, estatus de materias y el progreso de créditos acumulados.</p>
+                        </div>
+                        <div class="card-footer">
+                            <a class="boton-cyber" href="{{ url_for('resultados_individuales') }}">Resultados Individuales</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="hero-footer"> 
+                <div class="mini-cards-footer"><h4>Explora los resultados de los estudiantes y grupos de manera interactiva y visual.</h4></div>
+                <div class="mini-cards-footer"><h4>Accede a métricas clave y análisis detallados para tomar decisiones informadas.</h4></div>
+                <div class="mini-cards-footer"><h4>Visualiza el progreso académico y el rendimiento de los estudiantes de manera clara y concisa.</h4></div>
+            </section>
+
+        {% endblock %}
+    </main> <footer class="footer">
+        <p>EduDash | Proyecto Final de Desarrollo Web</p>
+    </footer>
+</body>
+</html>

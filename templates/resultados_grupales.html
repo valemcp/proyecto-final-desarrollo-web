@@ -1,0 +1,106 @@
+{% extends 'inicio.html' %}
+
+{% block contenido_dinamico %}
+    <main class="page-content">
+        <section class="hero">
+            <div>
+                <h2>Resultados Grupales</h2>
+                <p>Visualiza métricas clave de cada grupo para evaluar el rendimiento colectivo y tomar decisiones más informadas.</p>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="section-card">
+                <h2>🔍 Buscar Grupo</h2>
+                <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+                    <input type="text" id="grupoSearch" placeholder="Ej: Grupo A, Matemáticas..." 
+                           style="flex: 1; min-width: 200px; padding: 10px; border: 1px solid var(--accent); 
+                                  border-radius: 6px; background: rgba(30,255,5,0.05); color: var(--text); 
+                                  font-size: 1rem;">
+                    <button id="btnBuscar" style="padding: 10px 20px; background: var(--primary); 
+                                                  color: white; border: none; border-radius: 6px; 
+                                                  cursor: pointer; font-weight: bold;">Buscar</button>
+                    <button id="btnLimpiar" style="padding: 10px 20px; background: var(--accent); 
+                                                   color: var(--bg-dark); border: none; border-radius: 6px; 
+                                                   cursor: pointer; font-weight: bold;">Limpiar</button>
+                </div>
+                
+                <div id="gruposSugeridos" style="margin-bottom: 15px; display: none;">
+                    <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 8px;">Grupos disponibles:</p>
+                    <div id="listaSugeridos" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block" id="seccionGrupoSeleccionado" style="display: none;">
+            <div class="section-card">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+                    <div>
+                        <h2 id="nombreGrupoDetalle">Nombre del Grupo</h2>
+                        <p style="color: var(--muted); margin-top: 5px;">
+                            <strong>Profesor:</strong> <span id="profesorGrupo">---</span>
+                        </p>
+                    </div>
+                    <button id="btnCerrarDetalles" style="padding: 8px 12px; background: rgba(255,20,147,0.3); 
+                                                          border: 1px solid var(--primary); color: var(--text);
+                                                          border-radius: 6px; cursor: pointer;">✕</button>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 20px;">
+                    <div style="background: rgba(30,255,5,0.1); padding: 15px; border-radius: 8px; border: 1px solid var(--accent);">
+                        <p style="color: var(--muted); margin: 0 0 5px 0; font-size: 0.9rem;">Total Alumnos</p>
+                        <h3 style="margin: 0; color: var(--accent); font-size: 1.8rem;" id="totalAlumnosGrupo">0</h3>
+                    </div>
+                    <div style="background: rgba(30,255,5,0.1); padding: 15px; border-radius: 8px; border: 1px solid var(--accent);">
+                        <p style="color: var(--muted); margin: 0 0 5px 0; font-size: 0.9rem;">Promedio del Grupo</p>
+                        <h3 style="margin: 0; color: var(--accent); font-size: 1.8rem;" id="promedioGrupo">0</h3>
+                    </div>
+                    <div style="background: rgba(30,255,5,0.1); padding: 15px; border-radius: 8px; border: 1px solid var(--accent);">
+                        <p style="color: var(--muted); margin: 0 0 5px 0; font-size: 0.9rem;">Aprobados</p>
+                        <h3 style="margin: 0; color: #2ecc71; font-size: 1.8rem;" id="aprobadosGrupo">0</h3>
+                    </div>
+                    <div style="background: rgba(30,255,5,0.1); padding: 15px; border-radius: 8px; border: 1px solid var(--accent);">
+                        <p style="color: var(--muted); margin: 0 0 5px 0; font-size: 0.9rem;">En Riesgo</p>
+                        <h3 style="margin: 0; color: #f39c12; font-size: 1.8rem;" id="riesgoGrupo">0</h3>
+                    </div>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <h3 style="margin-bottom: 15px;">Lista de Alumnos</h3>
+                    <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid var(--accent);">
+                                <th style="text-align: left; padding: 12px; color: var(--accent);">ID</th>
+                                <th style="text-align: left; padding: 12px; color: var(--accent);">Nombre</th>
+                                <th style="text-align: center; padding: 12px; color: var(--accent);">Promedio</th>
+                                <th style="text-align: left; padding: 12px; color: var(--accent);">Materias</th>
+                                <th style="text-align: center; padding: 12px; color: var(--accent);">Créditos</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaAlumnosGrupo">
+                            <tr><td colspan="5" style="text-align: center; padding: 20px; color: var(--muted);">Cargando alumnos...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block split-block">
+            <div class="section-card">
+                <h2>Distribución de Alumnos Aprobados vs Reprobados</h2>
+                <div class="chart-container" style="position: relative; max-width: 320px; margin: 15px auto; height: 260px;">
+                    <canvas id="graficaEstatusAlumnos"></canvas> 
+                </div>
+            </div>
+            <div class="section-card">
+                <h2>Riesgo de reprobación por salón</h2>
+                <div class="chart-container" style="position: relative; margin: 15px auto; height: 260px;">
+                    <canvas id="riskChart" class="chart-canvas"></canvas>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/kpis.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/escuela.js') }}"></script>
+{% endblock %}

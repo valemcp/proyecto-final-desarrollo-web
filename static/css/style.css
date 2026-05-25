@@ -1,0 +1,419 @@
+:root {
+    --bg-dark: #0a0a0f;
+    --surface: #0a0a0f;
+    --accent: #1eff05;
+    --primary: #FF1493;
+    --border: rgba(23, 34, 59, 0.08);
+    --shadow: 0 18px 45px rgba(15, 28, 88, 0.08);
+    --text: #e6f0fb;
+    --muted: rgba(230,240,251,0.62);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text);
+}
+
+/* Enlaces generales del sistema */
+a {
+    color: white;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+/* Cabecera del Dashboard */
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    color: white;
+    padding: 2rem 3rem;
+    background: var(--bg-dark);
+    border-bottom: 1px solid var(--primary);
+    box-shadow: 0px 0px 7px 1px var(--primary);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo h3 {
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.marca-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    color: #ffffff;
+    box-shadow: 0px 0px 7px 1px var(--primary);
+    border-radius: 10px;
+    font-weight: 800;
+}
+
+/* Menú de navegación estilo píldoras de neón */
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.menu a {
+    padding: 0.5rem 1.2rem;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+    box-shadow: 0px 0px 1.5px 1px var(--accent);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.menu a:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0px 0px 8px 2px var(--primary);
+    color: white;
+}
+
+/* Contenedor de las vistas */
+.page-content {
+    max-width: 1180px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+/* Banner de presentación */
+.hero {
+    background: var(--bg-dark);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: white;
+    text-align: center;
+    border-radius: 26px;
+    padding: 2rem 1.5rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0px 0px 7px 1px var(--accent);
+}
+
+.hero h2 {
+    margin-top: 0;
+    font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    color: white;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.hero-footer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));    margin-top: -3rem;
+    margin-bottom: 2rem;
+    background: var(--bg-dark);
+    border: 1px var(--accent);
+    color: white;
+    text-align: center;
+    border-radius: 16px;
+    gap: 1.25rem;
+    padding: 26px;
+    box-shadow: 0px 0px 7px 1px var(--accent);
+}
+/* Grillas y Contenedores de Tarjetas */
+.menu-grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(15,28,88,0.06);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    color: var(--text);
+}
+
+.cards-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Bloques de sección y envoltorios de gráficos */
+.section-block {
+    margin-top: -1rem;
+    margin-bottom: -2rem;
+    border-radius: 20px;
+    border-color: var(--primary);
+    padding: 1.5rem;
+}
+
+.section-block h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: white;
+    padding-left: 10px;
+}
+
+/* Tarjetas de información y mini tarjetas */
+.info-card,
+.section-card,
+.mini-card {
+    background: var(--bg-dark);
+    border: 1px var(--primary) solid;
+    color: white;
+    text-align: center;
+    border-radius: 26px;
+    padding: 2rem 1.5rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0px 0px 7px 1px var(--primary);
+}
+
+a.boton-cyber {
+    padding: 0.5rem 1.2rem;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+    box-shadow: 0px 0px 1.5px 1px var(--accent);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+a.boton-cyber:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0px 0px 8px 2px var(--primary);
+    color: white;   
+}
+
+.mini-card {
+    text-align: left;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mini-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(30, 255, 5, 0.15);
+    border-color: rgba(30, 255, 5, 0.3);
+}
+
+.cards-row{
+    padding: 1.5rem;
+    border-color: var(--primary);
+}
+
+.mini-cards-footer {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    border-color: var(--primary);
+    box-shadow: 0px 0px 7px 1px var(--primary);
+
+}
+
+.info-card h3,
+.section-card h3,
+.mini-card .label {
+    margin: 0 0 0.6rem 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    border: none;
+    padding: 0;
+}
+
+.info-card strong,
+.mini-card strong {
+    display: block;
+    font-size: 1.8rem;
+    color: var(--text);
+    font-weight: 700;
+}
+
+/* Bloque dividido para las dos gráficas comparativas */
+.split-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.chart-container {
+    width: 100%;
+    min-height: 260px;
+}
+
+.chart-canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Tablas de datos y buscadores */
+.table-container {
+    overflow-x: auto;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 14px;
+}
+
+.table-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.search-bar {
+    width: 360px;
+    max-width: 100%;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.03);
+    color: white;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-bar:focus {
+    border-color: var(--accent);
+}
+
+.search-bar::placeholder {
+    color: rgba(255,255,255,0.35);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+thead th {
+    text-align: left;
+    padding: 1rem;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.9rem;
+    background: rgba(255,255,255,0.04);
+}
+
+tbody tr {
+    border-top: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.15s ease;
+}
+
+tbody tr:hover {
+    background: rgba(255,255,255,0.02);
+}
+
+td {
+    padding: 1rem;
+    vertical-align: middle;
+}
+
+/* Barras de progreso internas */
+.progress-outer {
+    background: #12202b;
+    border-radius: 6px;
+    overflow: hidden;
+    height: 12px;
+    width: 140px;
+}
+
+.progress-inner {
+    height: 12px;
+    background: linear-gradient(90deg, #2f7cdb, #6aa6ff);
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    margin-top: 6px;
+    color: var(--muted);
+}
+
+/* Controles de paginación */
+.pagination-btn {
+    border: 1px solid rgba(255,255,255,0.08);
+    background: transparent;
+    color: white;
+    padding: 6px 12px;
+    margin-right: 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.pagination-btn:hover {
+    background: rgba(255,255,255,0.06);
+}
+
+.pagination-btn.active {
+    background: linear-gradient(90deg, #2f7cdb, #6aa6ff);
+    color: #04203a;
+    border-color: transparent;
+    font-weight: 600;
+}
+
+/* Listas de indicadores alternativos */
+.indicator-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.indicator-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(180deg, #0f1724, rgba(255,255,255,0.01));
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.04);
+}
+
+.indicator-item span {
+    color: var(--muted);
+}
+
+.footer {
+    text-align: center;
+    padding: 0.5srem 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255,255,255,0.03);
+    margin-top: 3rem;
+    color: white;
+}
+
+/* Media Queries para diseño responsivo */
+@media (max-width: 850px) {
+    .split-block {
+        grid-template-columns: 1fr;
+    }
+    .table-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .search-bar {
+        width: 100%;
+    }
+    .header {
+        padding: 1rem;
+        justify-content: center;
+    }
+}
